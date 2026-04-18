@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nisa'm İçin ❤️</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            margin: 0; 
+            font-family: 'Dancing Script', cursive; 
+            background: linear-gradient(135deg, #ffcc33 0%, #cc99ff 100%);
+            overflow: hidden;
+            touch-action: none;
+            position: relative;
+        }
+
+        /* Çiçeklerin dönme animasyonu */
+        @keyframes rotateFlower {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .flower {
+            position: absolute;
+            pointer-events: none !important; /* Tıklamayı asla engellemez */
+            opacity: 0.6;
+            z-index: 1; 
+            animation: rotateFlower 4s linear infinite;
+            user-select: none;
+        }
+
+        #mesaj { 
+            font-weight: bold; 
+            text-align: center; 
+            color: #ffffff;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
+            z-index: 100;
+            transition: all 0.3s ease;
+            max-width: 85%;
+            font-size: 36px;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 999;
+            position: relative;
+        }
+
+        #evetBtn { 
+            background-color: white; 
+            color: #ff8c00; /* Turuncu */
+            border: none; 
+            padding: 18px 30px; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-family: 'Dancing Script', cursive;
+            font-size: 24px; 
+            font-weight: bold;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            z-index: 1000;
+            margin-bottom: 20px;
+        }
+
+        #hayirBtn { 
+            background-color: rgba(255, 255, 255, 0.2); 
+            color: white; 
+            border: 2px solid white; 
+            padding: 10px 20px; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-family: 'Dancing Script', cursive;
+            font-size: 18px;
+            position: fixed; /* Kesin kaçış için fixed */
+            z-index: 1000;
+            white-space: nowrap;
+        }
+
+        .final-glass {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body id="mainBody">
+
+    <div id="mesaj">Seni çok seviyorum Nisa'm ♥</div>
+
+    <div class="btn-container" id="container">
+        <button id="evetBtn" onclick="evetTikla()">Ben de seni çok seviyorum Alperen'im ♥</button>
+        <button id="hayirBtn" onmouseover="kac()" ontouchstart="kac()">götünü yerim</button>
+    </div>
+
+    <script>
+        // Çiçekleri ekle
+        function cicekYarat() {
+            const body = document.getElementById('mainBody');
+            for (let i = 0; i < 70; i++) {
+                let f = document.createElement('div');
+                f.className = 'flower';
+                f.innerText = '🌸';
+                f.style.left = Math.random() * 95 + 'vw';
+                f.style.top = Math.random() * 95 + 'vh';
+                f.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                f.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                body.appendChild(f);
+            }
+        }
+        window.onload = cicekYarat;
+
+        let fSize = 36;
+        let scale = 1;
+        let clicks = 0;
+        let isFinal = false;
+
+        function evetTikla() {
+            clicks++;
+            fSize += 8;
+            scale += 0.2;
+            
+            const m = document.getElementById('mesaj');
+            const b = document.getElementById('evetBtn');
+            const h = document.getElementById('hayirBtn');
+
+            m.style.fontSize = fSize + "px";
+            b.style.transform = `scale(${scale})`;
+
+            if(clicks >= 5) {
+                isFinal = true;
+                confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+                
+                m.innerHTML = "<span style='color: #ff8c00;'>Bir gün seninle mutlu bir yuva kuracağız sevgilim. Her yeni güne birlikte uyanacağız. Her zerremle aşığım...</span>";
+                m.classList.add("final-glass");
+                
+                b.style.display = 'none';
+                h.style.display = 'none';
+
+                setTimeout(() => {
+                    h.style.display = 'block';
+                    h.style.position = 'relative';
+                    h.style.left = '0';
+                    h.style.top = '0';
+                    h.style.marginTop = '30px';
+                    h.style.backgroundColor = 'white';
+                    h.style.color = '#4b0082';
+                    h.onmouseover = null;
+                    h.ontouchstart = null;
+                    h.onclick = function() {
+                        m.innerHTML += "<br><br><span style='color: #4b0082; font-size: 38px;'>Biliyorum, ben de senin götünü yerim ♥</span>";
+                        h.style.display = 'none';
+                        confetti({ particleCount: 200, spread: 100 });
+                    };
+                }, 4000);
+            }
+        }
+
+        function kac() {
+            if(isFinal) return;
+            const btn = document.getElementById('hayirBtn');
+            const x = Math.random() * (window.innerWidth - btn.clientWidth - 50);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight - 50);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+    </script>
+</body>
+</html>
